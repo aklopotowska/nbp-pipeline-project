@@ -1,9 +1,9 @@
 import subprocess
+import sys
 from pathlib import Path
 
-from prefect import flow, task, get_run_logger
-
 from load_nbp import run as run_dlt
+from prefect import flow, get_run_logger, task
 
 DBT_DIR = Path(__file__).resolve().parent.parent / "nbp_dbt"
 
@@ -17,9 +17,11 @@ def extract_load(days: int) -> str:
 def transform():
     logger = get_run_logger()
     result = subprocess.run(
-        ["dbt", "build", "--project-dir", str(DBT_DIR), "--profiles-dir", str(DBT_DIR)],
+        [sys.executable, "-m", "dbt.cli.main", "build",
+         "--project-dir", str(DBT_DIR), "--profiles-dir", str(DBT_DIR)],
         capture_output=True,
         text=True,
+        check=False,
     )
     logger.info(result.stdout)
     if result.returncode != 0:
@@ -33,5 +35,4 @@ def nbp_pipeline(days: int = 30):
 
 
 if __name__ == "__main__":
-    # weekdays at 13:00 UTC, after NBP publishes table A around noon
     nbp_pipeline.serve(name="nbp-daily", cron="0 13 * * 1-5")

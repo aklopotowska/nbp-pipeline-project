@@ -4,3 +4,4 @@
 nbp_dbt/target/
 nbp_dbt/logs/
 __pycache__/
+nbp_dbt/.user.yml

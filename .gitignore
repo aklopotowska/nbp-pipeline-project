@@ -1,0 +1,6 @@
+.venv/
+.env
+.dlt/secrets.toml
+nbp_dbt/target/
+nbp_dbt/logs/
+__pycache__/

@@ -1,0 +1,4 @@
+dlt[postgres]
+dbt-core
+dbt-postgres
+prefect>=3

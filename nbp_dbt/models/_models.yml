@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_exchange_rates
+    description: "NBP table A mid rates, one row per currency per day."
+    columns:
+      - name: rate_id
+        data_tests: [unique, not_null]
+      - name: currency_code
+        data_tests: [not_null]
+      - name: mid_rate_pln
+        description: "Mid rate in PLN for one unit of the currency."
+        data_tests: [not_null]
+
+  - name: fact_rate_changes
+    description: "Day-over-day change in mid rate per currency."
+    columns:
+      - name: rate_id
+        data_tests: [unique, not_null]

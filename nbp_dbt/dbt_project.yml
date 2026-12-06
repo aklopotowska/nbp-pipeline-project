@@ -1,0 +1,11 @@
+name: nbp_dbt
+version: "1.0.0"
+profile: nbp_dbt
+model-paths: ["models"]
+
+models:
+  nbp_dbt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

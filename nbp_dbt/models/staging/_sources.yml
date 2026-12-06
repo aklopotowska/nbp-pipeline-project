@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: nbp_raw
+    schema: nbp_raw
+    tables:
+      - name: nbp_rates
+      - name: nbp_rates__rates

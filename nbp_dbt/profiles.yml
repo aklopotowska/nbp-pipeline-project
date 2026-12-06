@@ -1,0 +1,12 @@
+nbp_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DB_HOST', 'localhost') }}"
+      port: 5432
+      user: "{{ env_var('DB_USER', 'nbp') }}"
+      password: "{{ env_var('DB_PASSWORD', 'nbp') }}"
+      dbname: "{{ env_var('DB_NAME', 'nbp') }}"
+      schema: analytics
+      threads: 4

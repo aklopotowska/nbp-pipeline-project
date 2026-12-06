@@ -7,7 +7,7 @@ NBP_URL = "https://api.nbp.pl/api/exchangerates/tables/A/last/{days}/?format=jso
 @dlt.resource(
     name="nbp_rates",
     write_disposition="merge",      # upsert: re-runs don't create duplicates
-    primary_key="effective_date",   # dlt renames effectiveDate -> effective_date
+    primary_key="effective_date",   
 )
 def nbp_rates(days: int = 30):
     response = requests.get(NBP_URL.format(days=days))
